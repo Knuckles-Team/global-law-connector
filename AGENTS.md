@@ -20,9 +20,15 @@ Never write code for a row that is not SPECIFIED in this repository's `specs/`. 
 
 ## Connector
 
-Global Law Connector connector. The operations are the methods of `global_law_connector/api_client.py`; the SDK
-serves one tool per method. `global_law_connector/auth.py` builds the client, `global_law_connector/connector_sources.py`
-declares the data sources. Everything else is an SDK component or a shared pipelines file.
+The global-law connector proxies a self-hosted `global-law` runtime. One container holds the connector, the
+unmodified upstream `tools/mcp_server.py` as a supervised stdio child, git and Python; the pinned clone lives
+on a mounted volume. At connect the connector mounts the child's declared tool set 1:1 and annotates every
+tool read-only. `global_law_connector/api_client.py` owns the child session and the pass-through;
+`global_law_connector/governor.py` (planned) serializes calls with a bounded queue;
+`global_law_connector/connector_sources.py` declares the data sources. There is no external service at
+runtime: the request path is egress-free and the connector keeps no credentials. Everything else is an SDK
+component or a shared pipelines file. The connector is a research aid, not legal advice; read the official
+text.
 
 ## Release
 
