@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=84.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "global-law-connector"
+version = "0.1.0"
+description = "MCP connector for Global Law Connector."
+readme = "README.md"
+requires-python = ">=3.12, <3.15"
+dependencies = ["scion-sdk[mcp]>=0.13.0,<0.14"]
+
+[project.license]
+text = "MIT"
+
+# The SDK serves the declared connector: `global-law-connector` starts the server.
+[project.scripts]
+global-law-connector = "scion_sdk.cli:serve"
+
+# The one declared identity: the entry-point name is the fleet name.
+[project.entry-points."scion_sdk.connector"]
+global-law-connector = "global_law_connector:connector"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["global_law_connector*"]
+
+[tool.setuptools.package-data]
+global_law_connector = ["prompts/*.json", "skills/**/*", "ontology/**/*"]
