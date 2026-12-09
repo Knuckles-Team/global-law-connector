@@ -1,2 +1,9 @@
 # Spec status is computed at read time, never committed.
 specs/*/status.json
+
+# Python build and test artifacts: generated locally, never committed.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
