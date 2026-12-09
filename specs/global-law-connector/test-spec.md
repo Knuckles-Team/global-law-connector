@@ -1,11 +1,11 @@
 # CONN-GLOBAL-LAW-CONNECTOR — Test specification
 
-Every proving test below is planned; the owning change adds it.
+Proving tests are planned; the owning change adds each. Landed tests are marked.
 
 | Test ID | Requirement | Proving test |
 |---|---|---|
-| T-001 | `CONN-GLOBAL-LAW-CONNECTOR-R001` | `tests/test_deployment.py::test_upstream_child_answers_list_jurisdictions` (planned) |
-| T-002 | `CONN-GLOBAL-LAW-CONNECTOR-R001` | `tests/test_deployment.py::test_request_path_makes_no_external_calls` (planned) |
+| T-001 | `CONN-GLOBAL-LAW-CONNECTOR-R001` | `tests/test_deployment.py::test_upstream_child_answers_list_jurisdictions` (landed; the stdio smoke needs a provisioned clone — it skips without one) |
+| T-002 | `CONN-GLOBAL-LAW-CONNECTOR-R001` | `tests/test_deployment.py::test_request_path_makes_no_external_calls` (landed; the network-detached proof needs the image and a provisioned clone) |
 | T-003 | `CONN-GLOBAL-LAW-CONNECTOR-R002` | `tests/test_tool_surface.py::test_mount_matches_recorded_tools_list_snapshot` (planned) |
 | T-004 | `CONN-GLOBAL-LAW-CONNECTOR-R002` | `tests/test_tool_surface.py::test_pin_drift_fails_the_parity_test` (planned) |
 | T-005 | `CONN-GLOBAL-LAW-CONNECTOR-R003` | `tests/test_tool_surface.py::test_every_served_tool_is_annotated_read_only` (planned) |

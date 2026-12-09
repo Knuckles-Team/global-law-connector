@@ -1,0 +1,13 @@
+# The image builds from the package sources and the deploy scripts only.
+.git
+.github
+.specify
+.pytest_cache
+.venv
+__pycache__
+**/__pycache__
+*.egg-info
+docs
+pages
+specs
+tests
