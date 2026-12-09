@@ -114,6 +114,7 @@ def test_upstream_child_answers_list_jurisdictions():
         env={**os.environ, "GLOBAL_LAW_CLONE_PATH": str(clone)},
         capture_output=True,
         text=True,
+        check=False,
         timeout=900,
     )
     assert done.returncode == 0, done.stdout + done.stderr
@@ -160,6 +161,7 @@ def test_request_path_makes_no_external_calls():
         ],
         capture_output=True,
         text=True,
+        check=False,
         timeout=900,
     )
     assert done.returncode == 0, done.stdout + done.stderr
@@ -226,6 +228,7 @@ def test_disk_guard_refuses_when_headroom_is_short(tmp_path):
         env={**env, "GLOBAL_LAW_CACHE_HEADROOM_GB": "100000"},
         capture_output=True,
         text=True,
+        check=False,
     )
     assert tight.returncode == 1
     loose = subprocess.run(
@@ -238,5 +241,6 @@ def test_disk_guard_refuses_when_headroom_is_short(tmp_path):
         },
         capture_output=True,
         text=True,
+        check=False,
     )
     assert loose.returncode == 0, loose.stdout + loose.stderr
