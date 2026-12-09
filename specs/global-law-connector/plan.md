@@ -72,6 +72,16 @@ Entry point `scion_sdk.connector`: `global-law-connector = "global_law_connector
 
 `tasks.md` holds one task line per row, producer first. Rows land in slice order: the runtime and the mount first, then scoping and governance, then content and the design-gated ontology.
 
+### Slice 2 landing: self-hosted deployment
+
+The deployment slice landed as the fleet's container contract: the connector declares its served image in `pyproject.toml` (`[tool.pipelines.container]` — the published wheel plus git, a fixed non-root uid, the clone volume as typed state, the serving-plane defaults) and `connector-render` renders the Dockerfile and compose at build time; nothing under `docker/` is committed (the connector-files gate enforces the rule — a committed rendering is a second source of truth). The clone lifecycle is operator tooling under `deploy/`: `provision.sh` (disk-budget guard, depth-1 index clone, the upstream `tools/countries.py add` first set, the deepen guard so no corpus repo stays shallow, commit graphs, `tools/verify.py` gates, the recorded served pin), `pin-update.sh` (verify gate before and after, fast-forward-only pull, submodule pin moves limited to the initialized corpora, rollback to the prior consistent pin; the running server picks changes up within two seconds — no restart), `disk-guard.sh` (free ≥ projected corpora × 1.5 + projected index + cache headroom), `smoke.py` (the standalone stdio smoke) and the twice-daily off-peak timer plus a daily disk-budget timer with a helper-container wrapper (`deploy/timers/`). The writable-volume layout covers both models: the named volume the rendered stack declares, and a bind to an operator-chowned host directory for the GitOps shape. The bound deployment tests are `tests/test_deployment.py`. The test extra and the lockfile land with this slice.
+
+Decisions: the index repo clones depth-1 (its pins move forward-only by design); corpus repos keep their whole history (the served dates come from it — provisioning deepens any repo the shallow boundary reached); provisioning and updates are explicit operator steps, because the rendered image holds no scripts of its own. The serving plane still serves the scaffolded declared surface until the proxy slice rewires the child session and the 1:1 mount; the deployment artifacts are slice-independent of that rewire.
+
+Evidence: the standalone smoke (the unmodified upstream server answers `list_jurisdictions` over stdio with the network detached), the provision, the pin-update dry run and the served-plane probe all ran in this lane against a provisioned volume; the evidence is recorded in the private delivery record.
+
+Deferred: the workspace-manifest registration and the fleet onboarding capture (row R008's catalog portion — the manifest is human-edited; the orchestrator's step). The proxy wiring (child session, mount, governor, provenance) is the next slice.
+
 ## Complexity Tracking
 
 None. The constitution check passed.
@@ -86,4 +96,4 @@ MCP tool call → `global_law_connector/api_client.py` (queue admission in `glob
 
 ## Cross-repo seams
 
-n/a: this slice lands no cross-repo seam. The deployment seams (container image, compose stack, workspace-manifest registration, fleet onboarding) belong to the deployment slice; row `CONN-GLOBAL-LAW-CONNECTOR-R008` owns them.
+n/a: this PR lands no cross-repo seam. The deployment slice landed the container image and the compose stack as in-repo artifacts (`docker/`, `compose.yml`, `deploy/`); the remaining deployment seams (workspace-manifest registration, fleet onboarding capture) stay deferred under row `CONN-GLOBAL-LAW-CONNECTOR-R008`.
