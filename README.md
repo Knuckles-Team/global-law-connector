@@ -29,6 +29,19 @@ Environment only; no credentials anywhere.
 | `GLOBAL_LAW_AUDIT_DIR` | optional upstream audit directory |
 | `GLOBAL_LAW_PYTHON` | launcher override for the child |
 
+## Deployment
+
+The served image is a contract, not a committed file: [`pyproject.toml`](pyproject.toml)
+declares it under `[tool.pipelines.container]` (the published wheel plus git, a fixed
+non-root uid, the clone volume as typed state, the serving-plane defaults) and
+`connector-render` renders the Dockerfile and compose at build time.
+[`deploy/`](deploy/) holds the operator tooling — the provision, pin-update,
+disk-budget-guard and standalone-smoke scripts and the timer units — and
+[`.env.example`](.env.example) lists the operator values. The runbook — volume,
+budget, provisioning window, first set, smoke, pin update and rollback — is
+[`docs/deployment.md`](docs/deployment.md). Provisioning and pin updates are
+the operator-action egress windows; the request path makes no external calls.
+
 ## Delivery
 
 Spec-first: see [`specs/global-law-connector/`](specs/global-law-connector/spec.md).

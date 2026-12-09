@@ -1,0 +1,10 @@
+[Unit]
+Description=global-law-connector disk-budget guard
+Documentation=https://github.com/Knuckles-Team/global-law-connector/blob/main/docs/deployment.md
+
+[Service]
+Type=oneshot
+# The wrapper's host-side environment: GLOBAL_LAW_IMAGE, GLOBAL_LAW_DATA_DIR,
+# GLOBAL_LAW_DEPLOY_DIR (docs/deployment.md).
+EnvironmentFile=-/etc/global-law/timer.env
+ExecStart=/usr/local/libexec/global-law-timer-exec.sh disk-guard

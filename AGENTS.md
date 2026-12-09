@@ -30,6 +30,14 @@ runtime: the request path is egress-free and the connector keeps no credentials.
 component or a shared pipelines file. The connector is a research aid, not legal advice; read the official
 text.
 
+## Deployment
+
+The served image is declared in `pyproject.toml` (`[tool.pipelines.container]`) and rendered by
+`connector-render` at build time — nothing under `docker/` is committed. `deploy/` holds the operator tooling
+(the provision, pin-update, disk-guard and smoke scripts and the systemd timer units); `.env.example` lists the
+operator values; `docs/deployment.md` is the runbook. Provisioning and pin updates are the operator-action
+egress windows; the request path stays egress-free.
+
 ## Release
 
 Bump first, tag last. A tag whose commit still carries the previous version rebuilds the

@@ -30,3 +30,32 @@ include = ["global_law_connector*"]
 
 [tool.setuptools.package-data]
 global_law_connector = ["prompts/*.json", "skills/**/*", "ontology/**/*"]
+
+# The served-image contract: connector-render renders docker/Dockerfile and the
+# compose files from this table at build time; nothing under docker/ is
+# committed (the connector-files gate enforces that rule). The image installs
+# the published wheel plus git for the upstream child and the operator windows,
+# runs as a fixed non-root uid, and carries the clone volume as typed state.
+[tool.pipelines.container]
+uid = 65532
+image_var = "GLOBAL_LAW_IMAGE"
+runtime_apt = ["git", "ca-certificates"]
+# The pinned clone is the connector's writable state. A deployment may bind the
+# named volume to an operator-owned host directory instead (docs/deployment.md).
+state_volumes = [{ name = "global-law-data", target = "/var/lib/global-law" }]
+# A fresh named volume mounts root-owned where the image has no directory;
+# pre-create the volume target owned by the runtime uid so the non-root
+# container can write it under either volume model.
+extra_runtime_stages = ["""
+USER 0:0
+RUN install -d -o 65532 -g 65532 -m 0750 /var/lib/global-law
+USER 65532:65532
+"""]
+# Serving-plane defaults; the operator's env file overrides each.
+compose_env = [
+    "GLOBAL_LAW_CLONE_PATH=/var/lib/global-law",
+    "GLOBAL_LAW_JURISDICTIONS=${GLOBAL_LAW_JURISDICTIONS:-united-states/federal/usc,united-states/texas/acts,united-states/delaware/acts,united-states/wyoming/acts,united-states/nevada/acts}",
+    "GLOBAL_LAW_TIMEOUT_S=${GLOBAL_LAW_TIMEOUT_S:-100}",
+    "GLOBAL_LAW_MAX_QUEUE=${GLOBAL_LAW_MAX_QUEUE:-64}",
+    "GLOBAL_LAW_MIN_INTERVAL_S=${GLOBAL_LAW_MIN_INTERVAL_S:-0}",
+]
