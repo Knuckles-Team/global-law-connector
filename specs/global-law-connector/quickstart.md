@@ -4,9 +4,9 @@ How to run the served-behaviour proofs of this spec.
 
 ## Scenario: the served surface answers read-only
 
-1. Provision the pinned clone on the deploy volume — the operator's one egress window (`docs/deployment.md`); the upstream child starts from `tools/mcp_server.py` under the connector's supervision.
+1. Provision the pinned clone on the deploy volume — the operator's one egress window (`docs/deployment.md`); today only the standalone smoke below starts the upstream child; the connector-supervised child is planned (row R002).
 2. Start the served surface: `uv run global-law-connector` serves streamable-http on the configured port.
-3. Call any served tool and read the answer: citation fields, record-limit notes and the served tree commit pass through unchanged.
+3. Planned for the proxy slice (today the surface serves the scaffold item tools): call any served tool and read the answer: citation fields, record-limit notes and the served tree commit pass through unchanged.
 
 ## Scenario: the standalone smoke
 

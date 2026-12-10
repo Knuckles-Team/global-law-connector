@@ -4,7 +4,7 @@ Governing spec: [spec.md](spec.md). Rows: [requirements.md](requirements.md).
 
 ## Summary
 
-The connector proxies a self-hosted `global-law` runtime. It hosts the unmodified upstream MCP server as a supervised stdio child over a pinned clone, mounts the child's declared tool set 1:1, and serves streamable-http behind operator-supplied authenticated ingress. The request path makes no external calls and the connector keeps no credentials. This slice lands the spec scaffold only: no code for any row.
+The connector proxies a self-hosted `global-law` runtime. It hosts the unmodified upstream MCP server as a supervised stdio child over a pinned clone, mounts the child's declared tool set 1:1, and serves streamable-http behind operator-supplied authenticated ingress. The request path makes no external calls and the connector keeps no credentials. The deployment slice has landed (see Slice 2 landing); the served surface is still the scaffold and every other row is planned.
 
 ### Recorded decisions
 
@@ -37,7 +37,7 @@ The connector proxies a self-hosted `global-law` runtime. It hosts the unmodifie
 ## Project Structure
 
 ```text
-global_law_connector/api_client.py        child session, mount, scoping, pass-through
+global_law_connector/api_client.py        scaffold item client today; child session, mount, scoping and pass-through are planned
 global_law_connector/governor.py          queue (planned; the owning change adds it)
 global_law_connector/connector_sources.py data-source declaration
 global_law_connector/connector_contracts.py  surface contracts
@@ -58,11 +58,11 @@ No unknowns. Each row names the code it touches. The owner decisions are recorde
 - **Interface depth:** one mounted tool per upstream operation hides the child session, the queue and the pin from every caller.
 - **Special cases:** partial answers and record-limit notes pass through unchanged; a diverged pin refuses fast-forward-only; the child-death path reopens the session before the health probe passes.
 - **State:** no per-request state. The child session and the queue are the connector's only runtime state; the clone on the volume is the data state.
-- **Environment:** `GLOBAL_LAW_CLONE_PATH` (required), `GLOBAL_LAW_JURISDICTIONS`, `GLOBAL_LAW_TIMEOUT_S`, `GLOBAL_LAW_MAX_QUEUE`, `GLOBAL_LAW_MIN_INTERVAL_S`, optional `GLOBAL_LAW_AUDIT_DIR` and `GLOBAL_LAW_PYTHON`; no credentials anywhere.
+- **Environment:** `GLOBAL_LAW_CLONE_PATH`, `GLOBAL_LAW_JURISDICTIONS`, `GLOBAL_LAW_TIMEOUT_S`, `GLOBAL_LAW_MAX_QUEUE` and `GLOBAL_LAW_MIN_INTERVAL_S` are the serving-plane defaults at `pyproject.toml:55`; today only the clone path and the scope list are read, by the deploy scripts and the smoke, and the connector code reads none of them until the proxy slice lands. The scaffold client still reads `GLOBAL_LAW_CONNECTOR_BASE_URL` and `GLOBAL_LAW_CONNECTOR_TOKEN` (`global_law_connector/auth.py:10`).
 
 ### Architecture
 
-`global_law_connector/api_client.py` opens the stdio child (`python3 <clone>/tools/mcp_server.py`) through the SDK MCP transport, mounts the child's `tools/list` 1:1 onto the served surface, and passes answers through unedited. `global_law_connector/governor.py` (planned; the owning change adds it) serializes calls with a bounded queue and refuses honestly past depth. The SDK serves streamable-http; JWT and remote policy bind at the operator's ingress.
+Planned (the code is still the scaffold): `global_law_connector/api_client.py` opens the stdio child (`python3 <clone>/tools/mcp_server.py`) through the SDK MCP transport, mounts the child's `tools/list` 1:1 onto the served surface, and passes answers through unedited. `global_law_connector/governor.py` (planned; the owning change adds it) serializes calls with a bounded queue and refuses honestly past depth. The SDK serves streamable-http; JWT and remote policy bind at the operator's ingress.
 
 ### Interfaces
 
@@ -96,4 +96,4 @@ MCP tool call → `global_law_connector/api_client.py` (queue admission in `glob
 
 ## Cross-repo seams
 
-n/a: this PR lands no cross-repo seam. The deployment slice landed the container image and the compose stack as in-repo artifacts (`docker/`, `compose.yml`, `deploy/`); the remaining deployment seams (workspace-manifest registration, fleet onboarding capture) stay deferred under row `CONN-GLOBAL-LAW-CONNECTOR-R008`.
+n/a: this PR lands no cross-repo seam. The deployment slice landed the container image and the compose stack as in-repo artifacts (the `pyproject.toml` container table and `deploy/`; the Dockerfile and compose render at build time); the remaining deployment seams (workspace-manifest registration, fleet onboarding capture) stay deferred under row `CONN-GLOBAL-LAW-CONNECTOR-R008`.
