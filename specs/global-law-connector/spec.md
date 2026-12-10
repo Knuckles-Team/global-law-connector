@@ -7,7 +7,7 @@ Owner: global-law-connector.
 
 ## Purpose and user stories
 
-The connector serves the read-only tool surface of a self-hosted `global-law` clone. It hosts the unmodified upstream MCP server as a supervised stdio child over a pinned clone, mounts the child's declared tool set 1:1, and serves streamable-http behind operator-supplied authenticated ingress. Answers carry the upstream provenance fields unchanged. The request path makes no external calls and the connector keeps no credentials.
+The target connector serves the read-only tool surface of a self-hosted `global-law` clone (see Implementation state for what the code does today). It hosts the unmodified upstream MCP server as a supervised stdio child over a pinned clone, mounts the child's declared tool set 1:1, and serves streamable-http behind operator-supplied authenticated ingress. Answers carry the upstream provenance fields unchanged. The request path makes no external calls and the connector keeps no credentials.
 
 ## Why a new spec
 
@@ -16,6 +16,10 @@ The specs of this repository were read; none owns the global-law operations. The
 ## Scope and interfaces
 
 In scope: the pinned upstream clone runtime, the 1:1 proxied tool surface, the read-only annotation contract, jurisdiction scoping and the corpus registry, the call governor, provenance pass-through, the pin-update path, deployment and catalog registration, the declared prompts and skills, the ontology layer (design-gated, later slice), and the delivery gates. Out of scope: upstream server behavior (the unmodified upstream owns it), fleet admission and capacity (arbora owns it), edge authentication (the operator's ingress owns it), and the knowledge engine's storage and query (the engine owns it).
+
+## Implementation state
+
+Implemented: the container contract (`pyproject.toml:39`), the operator tooling under `deploy/` (provision, pin update, disk guard, timers, standalone smoke), the runbook, and the bound deployment tests of R001, R007 and R008. The served surface is still the scaffold: `global_law_connector/api_client.py:10` serves four item tools (`get_item`, `create_item`, `update_item`, `delete_item`) over an HTTP base URL with a bearer token (`global_law_connector/auth.py:10`). Planned, with no code yet: the stdio child session and the 1:1 mount (R002), the read-only annotations (R003), the scope list passed by the connector (R004), the governor (R005), provenance pass-through (R006), the manifest registration and onboarding capture (R008, catalog part), the declared prompts, skills and ontology of the target (R009, R010) and the delivery tests (R011). Every scenario below describes the target unless it names a landed test. `research.md` records the contradictions this creates (C-1 to C-4).
 
 ## User Scenarios & Testing
 

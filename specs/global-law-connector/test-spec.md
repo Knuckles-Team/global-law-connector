@@ -21,6 +21,8 @@ Proving tests are planned; the owning change adds each. Landed tests are marked.
 | T-015 | `CONN-GLOBAL-LAW-CONNECTOR-R009` | `tests/test_content.py::test_prompts_and_skills_are_installed_content` (planned) |
 | T-016 | `CONN-GLOBAL-LAW-CONNECTOR-R010` | `tests/test_ontology.py::test_ontology_manifest_matches_classes` (planned) |
 | T-017 | `CONN-GLOBAL-LAW-CONNECTOR-R010` | `tests/test_ontology.py::test_metadata_only_ingestion_binds_types` (planned) |
+| T-019 | `CONN-GLOBAL-LAW-CONNECTOR-R007` | `tests/test_deployment.py::test_pin_update_is_fast_forward_only_and_gated` (landed) |
+| T-020 | `CONN-GLOBAL-LAW-CONNECTOR-R008` | `tests/test_deployment.py::test_container_contract_declares_the_served_runtime` (landed) |
 | T-018 | `CONN-GLOBAL-LAW-CONNECTOR-R011` | `tests/test_delivery.py::test_spec_bundle_and_trailers_gate_green` (planned) |
 
 ## Failure modes
