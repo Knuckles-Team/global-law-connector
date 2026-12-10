@@ -1,6 +1,7 @@
 # CONN-GLOBAL-LAW-CONNECTOR — Global law connector
 
 Component: Global law connector (read-only proxy over a self-hosted `global-law` runtime)
+Part: conn.security.global-law-connector — global-law-connector
 
 Owner: global-law-connector.
 
