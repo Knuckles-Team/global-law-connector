@@ -9,14 +9,60 @@
 # class names the parent catalog of an engine that serves the organization base
 # (core:) and of one that still serves the shared kg: namespace, so onboarding
 # does not refuse the pack as ONTOLOGY_ORPHAN on either engine.
+#
+# The pack federates the served tree's own kinds: jurisdiction, act, provision,
+# decision, citation and change. The connector ingests metadata and citations
+# only; statute text needs a per-corpus license review before any text lands in
+# the graph.
 
-:GlobalLawConnectorItem a owl:Class ;
+:Jurisdiction a owl:Class ;
     rdfs:subClassOf core:Concept, kg:Concept ;
-    rdfs:label "Global Law Connector Item" ;
-    rdfs:comment "An item served by the Global Law Connector API." .
+    rdfs:label "Jurisdiction" ;
+    rdfs:comment "A jurisdiction or body of law the served tree holds (list_jurisdictions)." .
 
-:globalLawConnectorRelatedTo a owl:ObjectProperty ;
-    rdfs:label "Global Law Connector related to" ;
-    rdfs:comment "Links a Global Law Connector item to any core concept it describes." ;
-    rdfs:domain :GlobalLawConnectorItem ;
-    rdfs:range core:Concept .
+:Act a owl:Class ;
+    rdfs:subClassOf core:Concept, kg:Concept ;
+    rdfs:label "Act" ;
+    rdfs:comment "A statute or act within a jurisdiction, holding provisions." .
+
+:Provision a owl:Class ;
+    rdfs:subClassOf core:Concept, kg:Concept ;
+    rdfs:label "Provision" ;
+    rdfs:comment "One provision of an act or law (find_provision, read_law)." .
+
+:Decision a owl:Class ;
+    rdfs:subClassOf core:Concept, kg:Concept ;
+    rdfs:label "Decision" ;
+    rdfs:comment "A court decision in a case-law corpus (who_wrote, provision_history)." .
+
+:Citation a owl:Class ;
+    rdfs:subClassOf core:Concept, kg:Concept ;
+    rdfs:label "Citation" ;
+    rdfs:comment "A citation of a provision or decision: pincite, official url, version url, law url and archived copies ride with every answer." .
+
+:Change a owl:Class ;
+    rdfs:subClassOf core:Concept, kg:Concept ;
+    rdfs:label "Change" ;
+    rdfs:comment "A law or decision taking effect on a date in a corpus (upcoming_changes, changes_between, laws_between)." .
+
+:partOfJurisdiction a owl:ObjectProperty ;
+    rdfs:label "part of jurisdiction" ;
+    rdfs:comment "Links an act, provision or decision to the jurisdiction whose tree holds it." ;
+    rdfs:range :Jurisdiction .
+
+:partOfAct a owl:ObjectProperty ;
+    rdfs:label "part of act" ;
+    rdfs:comment "Links a provision to the act it belongs to." ;
+    rdfs:domain :Provision ;
+    rdfs:range :Act .
+
+:cites a owl:ObjectProperty ;
+    rdfs:label "cites" ;
+    rdfs:comment "Links a provision or decision to the citation an answer carries it under." ;
+    rdfs:range :Citation .
+
+:changeAffects a owl:ObjectProperty ;
+    rdfs:label "change affects" ;
+    rdfs:comment "Links a change to the provision or act whose text it brought into force." ;
+    rdfs:domain :Change ;
+    rdfs:range :Provision .
