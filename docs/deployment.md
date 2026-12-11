@@ -153,6 +153,13 @@ provisioning):
    commit graphs are refreshed;
 5. `tools/verify.py` again (the gate after); the served pin is recorded.
 
+**Tool-surface review:** the served surface is the pinned declaration of the
+upstream tool set (`global_law_connector/pinned/upstream-tools-list.json`);
+the running child is held against it at spawn and a drifted tool set fails
+closed. A pin move that changes the surface must re-record the declaration
+from the unmodified upstream server and pass the parity suite before the new
+pin is served.
+
 **Rollback:** any failure checks the prior consistent pin back out (`.served-pin`
 holds it; a shallow index re-fetches the pin by SHA), updates the submodules and
 verifies. A rollback is a deliberate detach from the forward-only tree —
