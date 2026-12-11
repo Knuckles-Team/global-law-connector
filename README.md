@@ -12,24 +12,44 @@ The connector is built to serve the read-only tool surface of a self-hosted `glo
 
 The served surface answers research questions over public legal texts. It is a research aid, not legal advice. Read the official text.
 
-The deployment slice has landed: the container contract, the provisioning and pin-update tooling, the smoke and the runbook. The proxy slice is not landed yet. Until it is, the serving plane still serves the scaffolded declared surface listed below, and the 1:1 mount of the upstream tool set is the target of the rows `CONN-GLOBAL-LAW-CONNECTOR-R002` and `CONN-GLOBAL-LAW-CONNECTOR-R003`.
+The connector mounts the child's declared tool set one to one: names, input
+schemas and the `additionalProperties:false` caps ride verbatim, every tool
+carries the read-only effect contract, and every answer — citations, caveats,
+paging state and the served tree commit — passes through unedited. A recorded
+snapshot of the upstream tool list keeps the mount honest at pin upgrades.
 
 ## Tools
 
-The SDK serves one tool per `Api` method of `global_law_connector/api_client.py`, named `global_law_connector_<method>`. The table is generated from the served tool list and shows the scaffold surface that the proxy slice replaces.
+The connector serves the upstream's declared tool set, mounted one to one from
+the running child's tool list; every tool is read-only. The table names the
+tools the pinned upstream declares; the served set equals it one to one.
 
 | Tool | What it does |
 |---|---|
-| `global_law_connector_create_item` | POST /items: create an item. |
-| `global_law_connector_delete_item` | DELETE /items/{item_id}: delete an item by id. |
-| `global_law_connector_get_item` | GET /items/{item_id}: read one item by id. |
-| `global_law_connector_update_item` | PUT /items/{item_id}: replace an item by id. |
+| `list_jurisdictions` | List every jurisdiction and body of law the tree holds, with how far each record reaches. |
+| `find_provision` | Find the file path of a provision by its number and jurisdiction. |
+| `read_law` | The text of a provision as it was in force on a date, with its history and the limits of the record. |
+| `world_on_date` | What every jurisdiction in the tree looked like on one date. |
+| `who_wrote` | Which law wrote each word of a provision as it stood on a date. |
+| `compare_dates` | How a provision changed between two dates, with a word-level diff. |
+| `provision_history` | Every law that changed a provision, oldest first, with its dates. |
+| `laws_between` | Every law that took effect between two dates, across all or one jurisdiction. |
+| `upcoming_changes` | The laws already published and recorded that take effect after today. |
+| `search_law` | Search the text of all the law in force on a date, in the law's own language. |
+| `changes_between` | Every provision whose text differs between two dates. |
+| `list_provisions` | Browse a corpus: the provision files under a corpus or folder, with headings. |
+| `search_changes` | Search the record of changes rather than the text of the law. |
+| `resolve_citations` | Resolve every citation in a piece of text to its provision, with its state on a date. |
+| `what_else_changes` | Which provisions rely on, cite or use the definitions of this one. |
+| `phrase_history` | When words came into the law and when they left it. |
+| `case_check` | A provision for one case. |
+| `law_details` | The full record of a law's change: its commit message and what it did to each provision. |
 
 Resources served beside the tools: `connector://status`, `connector://resources`, `connector://release`, the ontology and contract resources, and the skills `global-law-connector-operations` and `global-law-connector-development`.
 
 ## Data sources
 
-The connector declares one scaffold source, `global_law_connector_items`, in `global_law_connector/connector_sources.py`. The corpora themselves are the pinned clone on the volume, and the connector ships no law text.
+The connector declares two metadata sources in `global_law_connector/connector_sources.py`: the jurisdiction registry (`jurisdictions`, from `list_jurisdictions`) and the change ledger (`changes`, from `laws_between`). Ingestion is metadata-and-citation only; statute text needs a per-corpus license review before any text lands in the graph. The corpora themselves are the pinned clone on the volume, and the connector ships no law text.
 
 ## Installation
 
@@ -51,10 +71,6 @@ Environment only, and no credentials in the deployment. [`.env.example`](.env.ex
 | `GLOBAL_LAW_TIMEOUT_S` | Deploy value (per-call timeout, default 100) |
 | `GLOBAL_LAW_MAX_QUEUE` | Deploy value (bounded pending calls, default 64) |
 | `GLOBAL_LAW_MIN_INTERVAL_S` | Deploy value (request pacing, default 0) |
-| `GLOBAL_LAW_AUDIT_DIR` | Deploy value (optional upstream audit directory) |
-| `GLOBAL_LAW_PYTHON` | Deploy value (launcher override for the child) |
-| `GLOBAL_LAW_CONNECTOR_BASE_URL` | Endpoint (scaffold client only) |
-| `GLOBAL_LAW_CONNECTOR_TOKEN` | Credential (scaffold client only) |
 
 Transport, auth, TLS profile, retries and credential rotation are SDK components. See the scion-sdk documentation for the inherited `SCION_*` and `MCP_*` variables.
 

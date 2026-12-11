@@ -59,8 +59,11 @@ environment. The canonical `.pre-commit-config.yaml` delegates
 `connector-standard`, `secrets`, `spec`, `tests-fast` and
 `dependency-readiness` to `Knuckles-Team/pipelines` at `rev: main`; do not
 replace those shared hooks with local copies or bypass a failing check.
-The generated starter test is `tests/test_api_client.py::test_each_operation_calls_its_endpoint`;
-keep that path and test name in sync when changing the starter operations.
+The connector proxies the upstream's declared tool set: keep the mount table
+(`global_law_connector/api_client.py`) and the pinned declaration
+(`global_law_connector/pinned/upstream-tools-list.json`) in sync when the
+pinned upstream moves, and re-record the declaration from the unmodified
+upstream server when a pin update changes the surface.
 
 ## Connector-specific checks
 
