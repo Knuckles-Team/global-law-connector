@@ -11,3 +11,4 @@
 - [ ] T009 [P] [US4] CONN-GLOBAL-LAW-CONNECTOR-R009 Declared content (prompts, skills)
 - [ ] T010 [P] [US4] CONN-GLOBAL-LAW-CONNECTOR-R010 Ontology layer (design-gated, later slice)
 - [ ] T011 [P] [US4] CONN-GLOBAL-LAW-CONNECTOR-R011 Delivery gates
+- [x] T012 [US1] CONN-GLOBAL-LAW-CONNECTOR-R012 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
