@@ -1,0 +1,31 @@
+# Corpus registry — the deploy config's record of every served corpus (row
+# CONN-GLOBAL-LAW-CONNECTOR-R004). Every corpus the deployment serves through
+# GLOBAL_LAW_JURISDICTIONS records its source-license terms here; adding a
+# corpus without a registry entry is refused by the scoping suite. The terms
+# are read from each corpus repository's own LICENSE at the pinned upstream:
+# the tree's own dedication never covers the law text a corpus holds.
+
+[corpora."united-states/federal/usc"]
+publisher = "United States Government (Office of the Law Revision Counsel; GovInfo)"
+license = "Public domain: a work of the United States Government, not subject to copyright in the United States (17 U.S.C. 105)."
+source = "https://uscode.house.gov/ ; https://www.govinfo.gov/"
+
+[corpora."united-states/texas/acts"]
+publisher = "Texas Legislative Council"
+license = "Statute text is not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)); the corpus arrangement is CC BY 4.0."
+source = "https://statutes.capitol.texas.gov/"
+
+[corpora."united-states/delaware/acts"]
+publisher = "Delaware General Assembly (The Delaware Code Online)"
+license = "Statute text is not copyrightable under the government-edicts doctrine (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)); the corpus contributions are CC0 1.0."
+source = "https://delcode.delaware.gov/"
+
+[corpora."united-states/wyoming/acts"]
+publisher = "Wyoming Legislative Service Office"
+license = "Statute text cannot be copyrighted (Georgia v. Public.Resource.Org, 590 U.S. 255 (2020)); the corpus arrangement is CC BY 4.0."
+source = "https://wyoleg.gov/"
+
+[corpora."united-states/nevada/acts"]
+publisher = "Nevada Legislature, Legislative Counsel Bureau"
+license = "Statutes and constitutions are not copyrightable subject matter (Georgia v. Public.Resource.Org, 2020); the corpus arrangement is CC BY 4.0."
+source = "https://leg.state.nv.us/"

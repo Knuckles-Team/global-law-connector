@@ -29,7 +29,7 @@ where = ["."]
 include = ["global_law_connector*"]
 
 [tool.setuptools.package-data]
-global_law_connector = ["prompts/*.json", "skills/**/*", "ontology/**/*"]
+global_law_connector = ["prompts/*.json", "skills/**/*", "ontology/**/*", "pinned/*.json"]
 
 # The served-image contract: connector-render renders docker/Dockerfile and the
 # compose files from this table at build time; nothing under docker/ is
