@@ -16,10 +16,10 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from scion_sdk.ingest.source_metadata import META_KEY
 
 from global_law_connector.api_client import ChildConfig, ChildSession
 from global_law_connector.connector_sources import SOURCES
-from scion_sdk.ingest.source_metadata import META_KEY
 
 pytestmark = pytest.mark.spec("CONN-GLOBAL-LAW-CONNECTOR-R006")
 
@@ -30,7 +30,9 @@ PACKAGE = ROOT / "global_law_connector"
 # the record-limit notes, the paging state and the served tree commit — the
 # fields every answer must keep unchanged.
 _CITED_ANSWER: dict[str, Any] = {
-    "content": [{"type": "text", "text": "11 U.S.C. 1101(1), as in force on 2026-12-01."}],
+    "content": [
+        {"type": "text", "text": "11 U.S.C. 1101(1), as in force on 2026-12-01."}
+    ],
     "structuredContent": {
         "summary": "The provision as in force on the date.",
         "cite": {
@@ -68,7 +70,7 @@ for raw in sys.stdin.buffer:
         (json.dumps({'jsonrpc': '2.0', 'id': msg['id'], 'result': result})
          + '\\n').encode('utf-8'))
     sys.stdout.buffer.flush()
-""" % repr(_CITED_ANSWER)
+""".replace("%s", repr(_CITED_ANSWER))
 
 
 def test_citation_and_caveat_fields_pass_through():
@@ -133,6 +135,8 @@ def test_repo_ships_no_law_text():
         )
     # The recorded fixture holds the tool declarations only — no answer text.
     fixture = json.loads(
-        (ROOT / "global_law_connector" / "pinned" / "upstream-tools-list.json").read_text()
+        (
+            ROOT / "global_law_connector" / "pinned" / "upstream-tools-list.json"
+        ).read_text()
     )
     assert set(fixture["result"]) == {"tools"}

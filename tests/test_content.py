@@ -12,12 +12,11 @@ from __future__ import annotations
 import json
 import re
 import tomllib
+from importlib.metadata import version
 from pathlib import Path
 
 import pytest
 from fastmcp import Client, FastMCP
-from importlib.metadata import version
-
 from scion_sdk.mcp.content import ConnectorContent, register_connector_content
 
 pytestmark = pytest.mark.spec("CONN-GLOBAL-LAW-CONNECTOR-R009")

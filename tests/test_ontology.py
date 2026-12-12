@@ -14,20 +14,18 @@ from pathlib import Path
 import pytest
 from rdflib import RDF, Graph, URIRef
 from rdflib.namespace import OWL
+from scion_sdk.ingest.source_metadata import META_KEY
 
 from global_law_connector.connector_sources import (
     RESOURCES,
     SCHEMA_MAPPINGS,
     SOURCES,
 )
-from scion_sdk.ingest.source_metadata import META_KEY
 
 pytestmark = pytest.mark.spec("CONN-GLOBAL-LAW-CONNECTOR-R010")
 
 ROOT = Path(__file__).resolve().parents[1]
-ONTOLOGY = (
-    ROOT / "global_law_connector" / "ontology" / "global-law-connector.ttl"
-)
+ONTOLOGY = ROOT / "global_law_connector" / "ontology" / "global-law-connector.ttl"
 
 #: The kinds the served tree holds, federated by the pack.
 FEDERATED_CLASSES = {
@@ -82,7 +80,9 @@ _CHANGES_ANSWER = {
 def _ontology_classes() -> set[str]:
     graph = Graph()
     graph.parse(data=ONTOLOGY.read_text(encoding="utf-8"), format="turtle")
-    namespace = "https://knuckles-team.github.io/ontology/connector/global-law-connector#"
+    namespace = (
+        "https://knuckles-team.github.io/ontology/connector/global-law-connector#"
+    )
     return {
         str(subject).removeprefix(namespace)
         for subject in graph.subjects(RDF.type, OWL.Class)
@@ -110,7 +110,10 @@ def test_ontology_manifest_matches_classes():
 
 
 def test_metadata_only_ingestion_binds_types():
-    answers = {"list_jurisdictions": _JURISDICTIONS_ANSWER, "laws_between": _CHANGES_ANSWER}
+    answers = {
+        "list_jurisdictions": _JURISDICTIONS_ANSWER,
+        "laws_between": _CHANGES_ANSWER,
+    }
     classes = _ontology_classes()
     bound = 0
     for wrapper in SOURCES:
@@ -129,9 +132,7 @@ def test_metadata_only_ingestion_binds_types():
         assert records, f"source {entry['source_id']} found no records"
         for record in records:
             identifier = record.get(entry["id_field"])
-            assert identifier, (
-                f"a {record_type} record carries no {entry['id_field']}"
-            )
+            assert identifier, f"a {record_type} record carries no {entry['id_field']}"
             for field in entry.get("mapping", {}).get("fields", {}):
                 assert field in record, (
                     f"the mapped field {field} is missing from a {record_type} record"

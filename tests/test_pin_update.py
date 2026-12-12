@@ -93,7 +93,7 @@ def _run_update(served: Path, tmp_path: Path) -> subprocess.CompletedProcess[str
 
 
 def test_update_runs_verify_before_and_after(tmp_path):
-    remote, worker, served = _sandbox(tmp_path)
+    _remote, worker, served = _sandbox(tmp_path)
     first = _git(["rev-parse", "HEAD"], served)
     done = _run_update(served, tmp_path)
     assert done.returncode == 0, done.stdout + done.stderr
@@ -111,7 +111,7 @@ def test_update_runs_verify_before_and_after(tmp_path):
 
 
 def test_divergence_is_refused_fast_forward_only(tmp_path):
-    remote, worker, served = _sandbox(tmp_path)
+    _remote, _worker, served = _sandbox(tmp_path)
     # The served clone diverges: a local commit the remote does not hold,
     # while the remote moved forward. An upstream anomaly — the update must
     # refuse fast-forward-only, roll back to the prior consistent pin and

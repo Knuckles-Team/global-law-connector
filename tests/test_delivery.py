@@ -42,7 +42,9 @@ def test_spec_bundle_and_trailers_gate_green():
     assert rows, "the requirements name rows"
     bound: set[str] = set()
     for test in TESTS.glob("test_*.py"):
-        bound |= set(re.findall(r'spec\("(CONN-GLOBAL-LAW-CONNECTOR-R\d+)"\)', test.read_text()))
+        bound |= set(
+            re.findall(r'spec\("(CONN-GLOBAL-LAW-CONNECTOR-R\d+)"\)', test.read_text())
+        )
     assert rows <= bound, f"rows without a bound test: {sorted(rows - bound)}"
     # The hooks run the spec gate and the tests before a change lands.
     config = yaml.safe_load((ROOT / ".pre-commit-config.yaml").read_text())

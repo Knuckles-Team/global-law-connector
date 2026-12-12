@@ -10,7 +10,6 @@ floor) ride through unedited.
 
 from __future__ import annotations
 
-import json
 import sys
 import threading
 import time
@@ -114,7 +113,7 @@ for raw in sys.stdin.buffer:
         (json.dumps({'jsonrpc': '2.0', 'id': msg['id'], 'result': result})
          + '\\n').encode('utf-8'))
     sys.stdout.buffer.flush()
-""" % repr(_FLOORED_ANSWER)
+""".replace("%s", repr(_FLOORED_ANSWER))
 
 
 def _session(script: str) -> ChildSession:

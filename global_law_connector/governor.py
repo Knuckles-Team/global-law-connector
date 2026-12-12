@@ -67,9 +67,7 @@ class CallGovernor:
             timeout_s=config.timeout_s,
         )
 
-    def run(
-        self, session: ChildSession, name: str, arguments: dict[str, Any]
-    ) -> Any:
+    def run(self, session: ChildSession, name: str, arguments: dict[str, Any]) -> Any:
         """One serialized call; the child's answer passes through unedited.
 
         Raises:

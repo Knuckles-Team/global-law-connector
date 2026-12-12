@@ -9,7 +9,6 @@ in the deploy config's registry.
 
 from __future__ import annotations
 
-import json
 import re
 import sys
 import tomllib
@@ -35,8 +34,7 @@ _GUIDE_ANSWER: dict[str, Any] = {
     "chosen": ["united-states/federal/usc"],
     "record_limits": "Every record: complete to its last checked date.",
     "not_served_note": (
-        "977 bodies of law are not served here. They are not available on "
-        "this server."
+        "977 bodies of law are not served here. They are not available on this server."
     ),
     "tree": "0123456789ab",
 }
@@ -65,7 +63,7 @@ for raw in sys.stdin.buffer:
         (json.dumps({'jsonrpc': '2.0', 'id': msg['id'], 'result': result})
          + '\\n').encode('utf-8'))
     sys.stdout.buffer.flush()
-""" % repr(_GUIDE_ANSWER)
+""".replace("%s", repr(_GUIDE_ANSWER))
 
 
 def test_the_allow_list_reaches_the_child_environment_verbatim(monkeypatch):
