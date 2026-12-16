@@ -1,0 +1,47 @@
+{
+  "topic": "global-law-connector — global law connector",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "The connector is built to serve the read-only tool surface of a self-hosted global-law clone."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "global-law-connector serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Read the official text."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Resources served beside the tools: connector://status, connector://resources, connector://release, the ontology and contract resources, and the skills global-law-connector-operations and global-law-connector-development."
+    },
+    {
+      "beat": "connect",
+      "source": "README.md",
+      "text": "Ingestion is metadata-and-citation only; statute text needs a per-corpus license review before any text lands in the graph."
+    },
+    {
+      "beat": "honesty",
+      "source": "README.md",
+      "text": "The served surface answers research questions over public legal texts."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "The request path makes no external calls, and the connector keeps no credentials."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "Environment only, and no credentials in the deployment."
+    }
+  ]
+}

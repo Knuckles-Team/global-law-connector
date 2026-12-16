@@ -12,3 +12,5 @@
 - [ ] T010 [P] [US4] CONN-GLOBAL-LAW-CONNECTOR-R010 Ontology layer (design-gated, later slice)
 - [ ] T011 [P] [US4] CONN-GLOBAL-LAW-CONNECTOR-R011 Delivery gates
 - [x] T012 [US1] CONN-GLOBAL-LAW-CONNECTOR-R012 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [ ] T013 [US1] CONN-GLOBAL-LAW-CONNECTOR-R013 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T014 [US1] CONN-GLOBAL-LAW-CONNECTOR-R014 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
