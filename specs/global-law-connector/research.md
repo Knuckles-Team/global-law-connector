@@ -79,3 +79,4 @@ Reviewer: independent reviewer agent
 - R-6: The plan listed `GLOBAL_LAW_AUDIT_DIR` and `GLOBAL_LAW_PYTHON`, which no code, compose default or env example defines, and said `docker/` and `compose.yml` are committed. Closed by: `CONN-GLOBAL-LAW-CONNECTOR-R008`
 - R-7: R001, R007 and R008 marked landed tests and scripts as planned and named no landed test for R007 and R008. Closed by: `CONN-GLOBAL-LAW-CONNECTOR-R007`
 - R-8: The present-tense descriptions of the proxy, the child session and the serving in spec.md, plan.md and the quickstart outrun the scaffold code. Closed by: decided D-4
+- The hosting rule and the digest reference implementation are owned in pipelines (PIPE-PAGES-R071): CONN-GLOBAL-LAW-CONNECTOR-R013 and CONN-GLOBAL-LAW-CONNECTOR-R014 consume them by reference; this connector commits the scene sources, the digest record and the README embed.

@@ -6,6 +6,9 @@
 
 > MCP connector for the self-hosted global-law runtime.
 
+**Narrated overview:** [watch the video (about a minute)](https://github.com/Knuckles-Team/global-law-connector/releases/download/video-0.1.0/final.mp4) ·
+[poster frame](https://github.com/Knuckles-Team/global-law-connector/releases/download/video-0.1.0/poster.png)
+
 ## Overview
 
 The connector is built to serve the read-only tool surface of a self-hosted `global-law` clone. One container holds the connector, the unmodified upstream MCP server as a supervised stdio child, git and Python, and the pinned clone lives on a mounted volume. The connector serves streamable-http behind operator-supplied authenticated ingress. The request path makes no external calls, and the connector keeps no credentials.
